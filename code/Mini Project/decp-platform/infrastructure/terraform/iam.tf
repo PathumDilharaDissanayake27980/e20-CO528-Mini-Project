@@ -243,7 +243,7 @@ resource "aws_iam_policy" "external_secrets" {
           "ssm:GetParameter",
           "ssm:GetParameters"
         ]
-        Resource = "arn:aws:ssm:*:*:parameter/${var.project_name}/${var/environment}/*"
+        Resource = "arn:aws:ssm:*:*:parameter/${var.project_name}/${var.environment}/*"
       },
       {
         Effect = "Allow"

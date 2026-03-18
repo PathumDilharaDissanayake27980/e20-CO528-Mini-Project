@@ -21,20 +21,28 @@ app.use(helmet({
 }));
 
 // CORS configuration
-const allowedOrigins = [
-  'http://decp-platform-frontend-dev.s3-website-us-east-1.amazonaws.com',
-  'http://localhost:5173',
-  'http://localhost:3000',
-];
+const allowedOrigins = config.cors.origin;
+const isCorsConfigured = Boolean(process.env.CORS_ORIGIN);
 
 app.use(cors({
   origin: (origin, callback) => {
-    // Allow requests with no origin (mobile apps, curl, etc.)
-    if (!origin || allowedOrigins.includes(origin)) {
+    // Allow requests with no origin (mobile apps, curl, service-to-service).
+    if (!origin) {
+      callback(null, true);
+      return;
+    }
+
+    // If CORS_ORIGIN is not configured, keep permissive behavior.
+    if (!isCorsConfigured) {
+      callback(null, true);
+      return;
+    }
+
+    if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      // Still allow for development - log unknown origins
-      callback(null, true);
+      logger.warn(`Blocked CORS origin: ${origin}`);
+      callback(new Error('Not allowed by CORS'));
     }
   },
   credentials: true,

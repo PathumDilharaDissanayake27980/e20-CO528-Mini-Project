@@ -28,6 +28,7 @@ module "decp_dev" {
   certificate_arn    = ""
 
   enable_nat_gateway = var.enable_nat_gateway
+  single_nat_gateway = true
 }
 
 output "alb_dns_name" {

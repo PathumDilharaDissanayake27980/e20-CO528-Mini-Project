@@ -24,3 +24,9 @@ variable "enable_nat_gateway" {
   type        = bool
   default     = true
 }
+
+variable "single_nat_gateway" {
+  description = "Whether to use a single shared NAT gateway instead of one per AZ"
+  type        = bool
+  default     = false
+}

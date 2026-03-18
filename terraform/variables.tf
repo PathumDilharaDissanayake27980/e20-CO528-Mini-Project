@@ -107,3 +107,9 @@ variable "enable_nat_gateway" {
   type        = bool
   default     = true
 }
+
+variable "single_nat_gateway" {
+  description = "Use a single shared NAT Gateway to reduce cost (trades some AZ-level NAT redundancy)."
+  type        = bool
+  default     = true
+}

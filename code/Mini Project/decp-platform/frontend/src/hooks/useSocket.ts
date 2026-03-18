@@ -21,10 +21,12 @@ export const useSocket = () => {
   useEffect(() => {
     if (!token || !user) return;
 
-    // Use VITE_SOCKET_URL (messaging service) instead of API gateway URL
+    // Prefer explicit socket URL; otherwise derive from API base to avoid localhost in deployments.
     const socketUrl =
       import.meta.env.VITE_SOCKET_URL ||
-      'http://localhost:3007';
+      (import.meta.env.VITE_API_URL
+        ? import.meta.env.VITE_API_URL.replace(/\/api\/v1\/?$/, '')
+        : 'http://localhost:3007');
 
     const newSocket = io(socketUrl, {
       auth: { token },

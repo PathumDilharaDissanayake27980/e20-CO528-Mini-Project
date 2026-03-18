@@ -73,7 +73,7 @@ variable "service_desired_count" {
 
 variable "enable_container_insights" {
   type    = bool
-  default = true
+  default = false
 }
 
 variable "log_retention_days" {

@@ -17,7 +17,7 @@ app.use(helmet());
 
 // CORS configuration
 const allowedOrigins = [
-  'http://decp-platform-frontend-dev.s3-website-us-east-1.amazonaws.com',
+  config.frontendUrl,
   'http://localhost:5173',
   'http://localhost:3000',
 ];
@@ -27,7 +27,8 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(null, true);
+      logger.warn(`Blocked CORS origin: ${origin}`);
+      callback(new Error('Not allowed by CORS'));
     }
   },
   credentials: true,

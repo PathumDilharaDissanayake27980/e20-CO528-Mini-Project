@@ -26,6 +26,7 @@ module "decp_prod" {
   jwt_secret         = var.jwt_secret
   jwt_refresh_secret = var.jwt_refresh_secret
   certificate_arn    = var.certificate_arn
+  single_nat_gateway = false
 }
 
 output "alb_dns_name" {

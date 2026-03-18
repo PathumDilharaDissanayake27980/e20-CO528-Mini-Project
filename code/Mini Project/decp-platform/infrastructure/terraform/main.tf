@@ -81,15 +81,15 @@ module "vpc" {
   public_subnets  = [for i, az in local.azs : cidrsubnet(var.vpc_cidr, 8, i + 100)]
   database_subnets = [for i, az in local.azs : cidrsubnet(var.vpc_cidr, 8, i + 200)]
 
-  enable_nat_gateway     = true
+  enable_nat_gateway     = var.enable_nat_gateway
   single_nat_gateway     = var.environment != "production"
   enable_dns_hostnames   = true
   enable_dns_support     = true
 
   # VPC Flow Logs
-  enable_flow_log                      = true
-  create_flow_log_cloudwatch_iam_role  = true
-  create_flow_log_cloudwatch_log_group = true
+  enable_flow_log                      = var.enable_vpc_flow_logs
+  create_flow_log_cloudwatch_iam_role  = var.enable_vpc_flow_logs
+  create_flow_log_cloudwatch_log_group = var.enable_vpc_flow_logs
   flow_log_max_aggregation_interval    = 60
 
   # Tags for Kubernetes integration

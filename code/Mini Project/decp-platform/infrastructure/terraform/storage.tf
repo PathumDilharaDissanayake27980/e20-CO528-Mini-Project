@@ -18,7 +18,7 @@ resource "aws_s3_bucket_versioning" "assets" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "assets" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "assets" {
   bucket = aws_s3_bucket.assets.id
 
   rule {
@@ -62,7 +62,7 @@ data "aws_iam_policy_document" "assets_bucket" {
   }
 }
 
-resource "aws_s3_bucket_cors_rule" "assets" {
+resource "aws_s3_bucket_cors_configuration" "assets" {
   bucket = aws_s3_bucket.assets.id
 
   cors_rule {
@@ -117,7 +117,7 @@ resource "aws_s3_bucket_versioning" "uploads" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "uploads" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "uploads" {
   bucket = aws_s3_bucket.uploads.id
 
   rule {
@@ -183,7 +183,7 @@ resource "aws_s3_bucket_ownership_controls" "logs" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "logs" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
   bucket = aws_s3_bucket.logs.id
 
   rule {
@@ -340,7 +340,8 @@ resource "aws_cloudfront_distribution" "main" {
     prefix          = "cdn/"
   }
 
-  web_acl_id = var.enable_waf ? aws_wafv2_web_acl.cloudfront[0].arn : null
+  # No CloudFront-scoped WAF ACL is defined in this stack; keep unset to avoid invalid reference.
+  web_acl_id = null
 
   tags = local.common_tags
 }

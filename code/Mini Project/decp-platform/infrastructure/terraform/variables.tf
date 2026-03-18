@@ -15,7 +15,7 @@ variable "project_name" {
 variable "environment" {
   description = "Environment name"
   type        = string
-  default     = "production"
+  default     = "development"
 
   validation {
     condition     = contains(["development", "staging", "production"], var.environment)
@@ -50,43 +50,43 @@ variable "az_count" {
 variable "node_instance_types" {
   description = "EC2 instance types for EKS nodes"
   type        = list(string)
-  default     = ["t3.large", "t3a.large"]
+  default     = ["t3.medium", "t3a.medium"]
 }
 
 variable "node_desired_size" {
   description = "Desired number of nodes"
   type        = number
-  default     = 3
+  default     = 2
 }
 
 variable "node_min_size" {
   description = "Minimum number of nodes"
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "node_max_size" {
   description = "Maximum number of nodes"
   type        = number
-  default     = 10
+  default     = 4
 }
 
 variable "db_instance_class" {
   description = "RDS instance class"
   type        = string
-  default     = "db.t3.medium"
+  default     = "db.t3.micro"
 }
 
 variable "db_allocated_storage" {
   description = "RDS allocated storage (GB)"
   type        = number
-  default     = 100
+  default     = 20
 }
 
 variable "db_max_allocated_storage" {
   description = "RDS max allocated storage (GB)"
   type        = number
-  default     = 500
+  default     = 100
 }
 
 variable "db_name" {
@@ -104,7 +104,7 @@ variable "db_username" {
 variable "db_multi_az" {
   description = "Enable Multi-AZ for RDS"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "db_force_ssl" {
@@ -116,13 +116,13 @@ variable "db_force_ssl" {
 variable "redis_node_type" {
   description = "ElastiCache Redis node type"
   type        = string
-  default     = "cache.t3.medium"
+  default     = "cache.t3.micro"
 }
 
 variable "redis_num_cache_nodes" {
   description = "Number of Redis cache nodes"
   type        = number
-  default     = 2
+  default     = 1
 }
 
 variable "domain_name" {
@@ -140,7 +140,7 @@ variable "subdomain_prefix" {
 variable "enable_waf" {
   description = "Enable AWS WAF"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "enable_guardduty" {
@@ -170,7 +170,19 @@ variable "enable_shield_advanced" {
 variable "backup_retention_period" {
   description = "Backup retention period (days)"
   type        = number
-  default     = 30
+  default     = 7
+}
+
+variable "enable_nat_gateway" {
+  description = "Whether to create NAT gateways for private subnets"
+  type        = bool
+  default     = true
+}
+
+variable "enable_vpc_flow_logs" {
+  description = "Whether to enable VPC Flow Logs"
+  type        = bool
+  default     = false
 }
 
 variable "enable_deletion_protection" {

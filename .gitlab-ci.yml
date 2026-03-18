@@ -297,10 +297,14 @@ deploy-frontend:
         echo "ERROR: Could not resolve ALB DNS for ${PROJECT_NAME}-alb in ${AWS_DEFAULT_REGION}"
         exit 1
       fi
-      echo "VITE_API_URL=http://${ALB_DNS}/api/v1" > .env.production
-      echo "VITE_MEDIA_BASE_URL=http://${ALB_DNS}" >> .env.production
-      echo "Frontend API URL: http://${ALB_DNS}/api/v1"
-      echo "Frontend media base URL: http://${ALB_DNS}"
+      API_SCHEME="https"
+      if ! wget -q --spider --timeout=5 "https://${ALB_DNS}/health"; then
+        API_SCHEME="http"
+      fi
+      echo "VITE_API_URL=${API_SCHEME}://${ALB_DNS}/api/v1" > .env.production
+      echo "VITE_MEDIA_BASE_URL=${API_SCHEME}://${ALB_DNS}" >> .env.production
+      echo "Frontend API URL: ${API_SCHEME}://${ALB_DNS}/api/v1"
+      echo "Frontend media base URL: ${API_SCHEME}://${ALB_DNS}"
     - npm ci
     - npm run build
     - |

@@ -104,8 +104,8 @@ resource "aws_elasticache_replication_group" "main" {
   transit_encryption_enabled = true
   auth_token                 = random_password.redis_password.result
 
-  automatic_failover_enabled = true
-  multi_az_enabled          = var.environment == "production"
+  automatic_failover_enabled = var.redis_num_cache_nodes > 1
+  multi_az_enabled           = var.environment == "production" && var.redis_num_cache_nodes > 1
 
   snapshot_retention_limit = var.backup_retention_period
   snapshot_window         = "05:00-06:00"
