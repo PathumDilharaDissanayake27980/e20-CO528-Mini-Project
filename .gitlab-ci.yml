@@ -21,7 +21,6 @@ variables:
   ENVIRONMENT: "dev"
   DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
-  VITE_API_URL: "http://decp-platform-alb-440905668.us-east-1.elb.amazonaws.com/api/v1"
 
 # ─────────────────────────── Reusable templates ───────────────────────────
 
@@ -293,7 +292,11 @@ deploy-frontend:
         --names "${PROJECT_NAME}-alb" \
         --query "LoadBalancers[0].DNSName" \
         --output text \
-        --region "$AWS_DEFAULT_REGION" 2>/dev/null || echo "localhost")
+        --region "$AWS_DEFAULT_REGION" 2>/dev/null)
+      if [ -z "$ALB_DNS" ] || [ "$ALB_DNS" = "None" ]; then
+        echo "ERROR: Could not resolve ALB DNS for ${PROJECT_NAME}-alb in ${AWS_DEFAULT_REGION}"
+        exit 1
+      fi
       echo "VITE_API_URL=http://${ALB_DNS}/api/v1" > .env.production
       echo "VITE_MEDIA_BASE_URL=http://${ALB_DNS}" >> .env.production
       echo "Frontend API URL: http://${ALB_DNS}/api/v1"
